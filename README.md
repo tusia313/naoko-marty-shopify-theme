@@ -3,6 +3,7 @@
  This is my custom Shopify theme built from scratch using **Liquid, JSON templates, `{% schema %}` sections**, and **Shopify CLI**. I'm building a fashion store inspired by the Polish brand NAOKO (which I genuinely love! ❤️) to really understand how Shopify themes work under the hood.
 
 > 🚧 **Status:** Work in Progress – actively coding and learning!
+![Naoko Marty Studio - Product Page First Look](first_look.png)
 
 ---
 
@@ -19,8 +20,3 @@
 - [ ] Polish & English translations (`locales/`) 🌍
 - [ ] Mobile speed & Core Web Vitals checks ⚡
 
-## 🚀 Running it locally
-If you have **Shopify CLI** installed and a dev store ready:
-
-```bash
-shopify theme dev --store=your-store.myshopify.com

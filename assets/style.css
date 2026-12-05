@@ -1,0 +1,194 @@
+:root {
+  --font-serif: 'Lora', Georgia, serif;
+  --font-sans: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: 'Sacramento', cursive;
+
+  --radius-lg: 36px;
+  --radius-md: 26px;
+  --radius-pill: 999px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  /* Łączymy delikatne tło z naszym różem, dodając obrazek */
+  background-image: url('strawberries.jpeg');
+  background-repeat: non-repeat;
+  background-size: cover;
+  background-color: var(--bg-blush);
+  color: #2B1F22;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== HEADER & LOGO ===== */
+.site-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--bg-blush-pill);
+  padding: 18px 24px;
+}
+
+.header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.logo-top {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.logo-naoko {
+  font-family: var(--font-sans);
+  font-size: 1.75rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #2B1F22;
+}
+
+.logo-marty {
+  font-family: var(--font-sans);
+  font-size: 1.75rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #2B1F22;
+}
+
+.logo-studio {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.38em;
+  color: #2B1F22;
+  margin-top: 4px;
+  padding-left: 2px;
+}
+
+/* ===== PRODUCT PAGE ===== */
+.product-page {
+  max-width: 1120px;
+  margin: 56px auto;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  box-shadow: 0 20px 50px rgba(178, 30, 53, 0.07);
+}
+
+@media (min-width: 768px) {
+  .product-page {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+}
+
+.product-media img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  display: block;
+}
+
+.product-title {
+  display: inline-block;
+  font-family: var(--font-script);
+  font-size: 3.6rem;
+  font-weight: 400;
+  color: #2B1F22;
+  margin-bottom: 10px;
+  line-height: 1.1;
+  padding: 0 8px;
+  background: linear-gradient(transparent 58%, var(--bg-blush-pill) 58%, var(--bg-blush-pill) 92%, transparent 92%);
+}
+
+.product-price {
+  font-family: var(--font-sans);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--brand-red);
+  margin-bottom: 24px;
+}
+
+.product-description {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 400;
+  color: #5C4B4F;
+  margin-bottom: 32px;
+}
+
+.product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.product-form label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--brand-red);
+  font-weight: 600;
+}
+
+.product-select {
+  padding: 14px 20px;
+  border: 1.5px solid var(--bg-blush-pill);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: #2B1F22;
+  background-color: var(--bg-blush);
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.product-select:focus {
+  border-color: var(--brand-red);
+}
+
+.btn-add-to-cart {
+  width: 50%;
+  min-width: 220px;
+  align-self: center;
+  margin-top: 10px;
+  padding: 16px 28px;
+  background-color: var(--brand-red);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-add-to-cart:hover {
+  background-color: var(--brand-red-hover);
+  transform: translateY(-1px);
+}

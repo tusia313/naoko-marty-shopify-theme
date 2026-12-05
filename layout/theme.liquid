@@ -1,2 +1,42 @@
-<html>
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title }} | {{ shop.name }}</title>
+
+    {{ content_for_header }}
+    {{ 'style.css' | asset_url | stylesheet_tag }}
+
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..500;1,400&family=Quicksand:wght@400;500;600&family=Sacramento&display=swap" rel="stylesheet">
+
+    {{ content_for_header }}
+    {{ 'style.css' | asset_url | stylesheet_tag }}
+
+    <style>
+      :root {
+        --brand-red: #B21E35;       /* głęboka, modowa czerwień */
+        --brand-red-hover: #8E1629;
+        --bg-blush: #FDF5F7;        /* Twój delikatny róż */
+        --bg-blush-pill: #F9E6EC;   /* mocniejszy róż na akcenty */
+      }
+    </style>
+  </head>
+ <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="{{ routes.root_url }}" class="brand-logo" aria-label="Naoko Marty Studio">
+          <span class="logo-top">
+            <span class="logo-naoko">naoko</span>
+            <span class="logo-marty">marty</span>
+          </span>
+          <span class="logo-studio">Studio</span>
+        </a>
+      </div>
+    </header>
+
+    {{ content_for_layout }}
+  </body>
 </html>

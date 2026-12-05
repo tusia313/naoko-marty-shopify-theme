@@ -1,0 +1,33 @@
+<div class="product-page">
+  <div class="product-media">
+    {% if product.featured_image %}
+      {{ product.featured_image | image_url: width: 1000 | image_tag: alt: product.title }}
+    {% endif %}
+  </div>
+
+  <div class="product-info">
+    <h1 class="product-title">{{ product.title }}</h1>
+    <p class="product-price">{{ product.price | money }}</p>
+
+    <div class="product-description">
+      {{ product.description }}
+    </div>
+
+    {% form 'product', product, class: 'product-form' %}
+      {% unless product.has_only_default_variant %}
+        <label for="variant-select">Wybierz wariant:</label>
+        <select id="variant-select" name="id" class="product-select">
+          {% for variant in product.variants %}
+            <option value="{{ variant.id }}" {% unless variant.available %}disabled{% endunless %}>
+              {{ variant.title }} – {{ variant.price | money }}
+            </option>
+          {% endfor %}
+        </select>
+      {% else %}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      {% endunless %}
+
+      <button type="submit" class="btn-add-to-cart">Dodaj do koszyka</button>
+    {% endform %}
+  </div>
+</div>
