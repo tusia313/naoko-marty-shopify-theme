@@ -3,7 +3,10 @@
  This is my custom Shopify theme built from scratch using **Liquid, JSON templates, `{% schema %}` sections**, and **Shopify CLI**. I'm building a fashion store inspired by the Polish brand NAOKO (which I genuinely love! ❤️) to really understand how Shopify themes work under the hood.
 
 > 🚧 **Status:** Work in Progress – actively coding and learning!
-![Naoko Marty Studio - Product Page First Look](first_look.png)
+![Naoko Marty Studio - Product Page First Look](first_look_1.png)
+### Cart Page (`templates/cart.liquid`)
+
+![Naoko Marty Studio - Cart Page](card_page.png)
 
 ---
 

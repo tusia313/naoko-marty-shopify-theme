@@ -1,0 +1,57 @@
+<div class="cart-page">
+  <h1 class="cart-title">Twój koszyk</h1>
+
+  {% if cart.item_count > 0 %}
+    <form action="{{ routes.cart_url }}" method="post" novalidate class="cart-form">
+      <div class="cart-items">
+        {% for item in cart.items %}
+          <div class="cart-item">
+            <a href="{{ item.url }}" class="cart-item-image">
+              {% if item.image %}
+                {{ item.image | image_url: width: 300 | image_tag: alt: item.title }}
+              {% endif %}
+            </a>
+
+            <div class="cart-item-details">
+              <a href="{{ item.url }}" class="cart-item-title">{{ item.product.title }}</a>
+              {% unless item.product.has_only_default_variant %}
+                <p class="cart-item-variant">{{ item.variant.title }}</p>
+              {% endunless %}
+              <p class="cart-item-price">{{ item.final_line_price | money }}</p>
+            </div>
+
+            <div class="cart-item-actions">
+              <input
+                type="number"
+                name="updates[]"
+                id="updates_{{ item.key }}"
+                value="{{ item.quantity }}"
+                min="0"
+                aria-label="Ilość"
+                class="cart-qty-input"
+              >
+              <a href="{{ item.url_to_remove }}" class="cart-item-remove">Usuń</a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-subtotal">
+          <span>Suma:</span>
+          <strong>{{ cart.total_price | money }}</strong>
+        </div>
+
+        <div class="cart-buttons">
+          <button type="submit" name="update" class="btn-cart-secondary">Zaktualizuj</button>
+          <button type="submit" name="checkout" class="btn-cart-primary">Przejdź do kasy</button>
+        </div>
+      </div>
+    </form>
+  {% else %}
+    <div class="cart-empty">
+      <p>Twój koszyk jest jeszcze pusty.</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn-cart-primary">Wróć do sklepu</a>
+    </div>
+  {% endif %}
+</div>

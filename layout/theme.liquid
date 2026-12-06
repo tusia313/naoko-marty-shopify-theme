@@ -15,14 +15,6 @@
     {{ content_for_header }}
     {{ 'style.css' | asset_url | stylesheet_tag }}
 
-    <style>
-      :root {
-        --brand-red: #B21E35;       /* głęboka, modowa czerwień */
-        --brand-red-hover: #8E1629;
-        --bg-blush: #FDF5F7;        /* Twój delikatny róż */
-        --bg-blush-pill: #F9E6EC;   /* mocniejszy róż na akcenty */
-      }
-    </style>
   </head>
  <body>
     <header class="site-header">
@@ -36,7 +28,6 @@
         </a>
       </div>
     </header>
-
     {{ content_for_layout }}
   </body>
 </html>

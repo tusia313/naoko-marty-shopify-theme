@@ -6,6 +6,14 @@
   --radius-lg: 36px;
   --radius-md: 26px;
   --radius-pill: 999px;
+
+  --brand-red: #B21E35;
+  /* głęboka, modowa czerwień */
+  --brand-red-hover: #8E1629;
+  --bg-blush: #FDF5F7;
+  /* Twój delikatny róż */
+  --bg-blush-pill: #F9E6EC;
+  /* mocniejszy róż na akcenty */
 }
 
 * {
@@ -18,7 +26,8 @@ body {
   font-family: var(--font-sans);
   /* Łączymy delikatne tło z naszym różem, dodając obrazek */
   background-image: url('strawberries.jpeg');
-  background-repeat: non-repeat;
+  background-repeat: no-repeat;
+  background-position: center;
   background-size: cover;
   background-color: var(--bg-blush);
   color: #2B1F22;
@@ -191,4 +200,181 @@ body {
 .btn-add-to-cart:hover {
   background-color: var(--brand-red-hover);
   transform: translateY(-1px);
+}
+
+/* ===== CART PAGE ===== */
+.cart-page {
+  max-width: 700px;
+  margin: 56px auto;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 50px rgba(178, 30, 53, 0.07);
+}
+
+.cart-title {
+  display: inline-block;
+  font-family: var(--font-script);
+  font-size: 3.4rem;
+  font-weight: 400;
+  color: #2B1F22;
+  margin-bottom: 32px;
+  line-height: 1.1;
+  padding: 0 8px;
+  background: linear-gradient(transparent 58%, var(--bg-blush-pill) 58%, var(--bg-blush-pill) 92%, transparent 92%);
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  gap: 20px;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--bg-blush-pill);
+}
+
+.cart-item-image img {
+  width: 90px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 18px;
+  display: block;
+}
+
+.cart-item-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: #2B1F22;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.cart-item-title:hover {
+  color: var(--brand-red);
+}
+
+.cart-item-variant {
+  font-size: 0.85rem;
+  color: #7A676B;
+  margin-bottom: 6px;
+}
+
+.cart-item-price {
+  font-weight: 600;
+  color: var(--brand-red);
+}
+
+.cart-item-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.cart-qty-input {
+  width: 68px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--bg-blush-pill);
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-blush);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  text-align: center;
+  color: #2B1F22;
+  outline: none;
+}
+
+.cart-qty-input:focus {
+  border-color: var(--brand-red);
+}
+
+.cart-item-remove {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7A676B;
+  text-decoration: none;
+}
+
+.cart-item-remove:hover {
+  color: var(--brand-red);
+}
+
+.cart-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.cart-subtotal {
+  font-size: 1.25rem;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.cart-subtotal strong {
+  color: var(--brand-red);
+  font-size: 1.5rem;
+}
+
+.cart-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn-cart-primary,
+.btn-cart-secondary {
+  padding: 15px 28px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-cart-primary {
+  background-color: var(--brand-red);
+  color: #ffffff;
+  border: none;
+}
+
+.btn-cart-primary:hover {
+  background-color: var(--brand-red-hover);
+  transform: translateY(-1px);
+}
+
+.btn-cart-secondary {
+  background-color: transparent;
+  color: #2B1F22;
+  border: 1.5px solid var(--bg-blush-pill);
+}
+
+.btn-cart-secondary:hover {
+  border-color: var(--brand-red);
+}
+
+.cart-empty {
+  text-align: center;
+  padding: 32px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  font-family: var(--font-serif);
+  color: #5C4B4F;
 }
